@@ -1,10 +1,10 @@
 // An interface is a list of methods. Any type that has ALL of those methods
 // satisfies the interface automatically. There is no "implements" keyword:
 //
-//     type Shape interface {
-//         Area() float64
-//         Name() string
-//     }
+//	type Shape interface {
+//	    Area() float64
+//	    Name() string
+//	}
 //
 // If a type has only some of the methods, it is not a Shape, and the
 // compiler will tell you exactly which method is missing.
@@ -16,7 +16,7 @@
 // Our square only knows its Area. Give it a Name method that returns
 // "square" so it can be described. The program should print:
 //
-//     square has an area of 9.0
+//	square has an area of 9.0
 package main
 
 import "fmt"

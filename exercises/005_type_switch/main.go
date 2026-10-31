@@ -3,12 +3,12 @@
 //
 // To find out what is really inside, use a type switch:
 //
-//     switch v := value.(type) {
-//     case int:
-//         // here v is an int
-//     case string:
-//         // here v is a string
-//     }
+//	switch v := value.(type) {
+//	case int:
+//	    // here v is an int
+//	case string:
+//	    // here v is a string
+//	}
 //
 // Notice the "v :=" part. It creates a new variable that has the concrete
 // type in each case. Without it, value is still just an "any" and you can't
@@ -20,9 +20,9 @@
 //
 // Fix describe so the program prints:
 //
-//     you pressed q
-//     the window is now 80x24
-//     tick tock
+//	you pressed q
+//	the window is now 80x24
+//	tick tock
 package main
 
 import "fmt"
