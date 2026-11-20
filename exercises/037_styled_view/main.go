@@ -1,4 +1,4 @@
-// A View is just a string, so everything you learned about Lip Gloss works
+// A View's Content is just a string, so everything you learned about Lip Gloss works
 // in Bubble Tea too. Build the pieces, style them, glue them together:
 //
 //	title := titleStyle.Render("Menu")

@@ -25,9 +25,9 @@
 //	╭──────────────────╮
 //	│ BUBBLE TEA HOUSE │
 //	╰──────────────────╯
-//	1x taro, 2x mango
-//	   total: $13
-//	  ~ thank you ~
+//	  1x taro, 2x mango
+//	     total: $13
+//	    ~ thank you ~
 package main
 
 import "charm.land/lipgloss/v2"

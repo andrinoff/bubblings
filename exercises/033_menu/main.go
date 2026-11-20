@@ -14,7 +14,9 @@
 //	    }
 //
 // If the cursor slips past the end, m.items[m.cursor] will crash the
-// program with an "index out of range" panic.
+// program with an "index out of range" panic. (In this exercise the final
+// "up" hides the crash: the cursor just ends up one item too low, so you
+// get the wrong drink instead.)
 //
 // Bubblings presses down four times (more than it should be able to go),
 // then up, then enter. The program should end with:

@@ -10,6 +10,9 @@
 //	if m.selected[i] { ... }  // is it in there? (missing keys give false)
 //	len(m.selected)           // how many are checked
 //
+// Careful: setting an entry to false does NOT remove it. len still counts
+// it, so to uncheck an item, delete it.
+//
 // Two things to know about maps in a model:
 //
 //   - A map must be created before you write to it. A nil map panics on
