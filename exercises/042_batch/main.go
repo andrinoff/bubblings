@@ -1,7 +1,8 @@
 // Init and Update can only return ONE command. So what if you need to start
 // several things at once?
 //
-//	return m, tea.Batch(checkKettle, checkCups, checkLeaves)
+//	return tea.Batch(checkKettle, checkCups, checkLeaves)    // from Init
+//	return m, tea.Batch(saveFile, showToast)                 // from Update
 //
 // tea.Batch bundles any number of commands into a single command. Bubble Tea
 // runs them all at the same time, and each one's message arrives in Update

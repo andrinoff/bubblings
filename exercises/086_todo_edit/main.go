@@ -105,7 +105,8 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, tea.Quit
 	case "a":
 		m.mode = adding
-		return m, m.input.Focus()
+		cmd := m.input.Focus()
+		return m, cmd
 	}
 	if len(m.todos) == 0 {
 		return m, nil
@@ -127,7 +128,8 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case "e":
 		m.mode = editing
 		m.input.SetValue(m.todos[m.cursor].text)
-		return m, m.input.Focus()
+		cmd := m.input.Focus()
+		return m, cmd
 	}
 	return m, nil
 }

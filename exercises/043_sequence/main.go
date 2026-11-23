@@ -4,8 +4,9 @@
 //
 //	return m, tea.Sequence(first, second, third)
 //
-// Sequence runs the first command and waits for its message to be
-// delivered to Update. Only then does it start the second, and so on.
+// Sequence runs the first command and waits for it to finish. Only then
+// does it start the second, and so on, so their messages reach Update in
+// that order.
 //
 // tea.Quit is a command too, so it can go in a sequence. That's the
 // classic way to finish some work and THEN quit:

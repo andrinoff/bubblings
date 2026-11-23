@@ -20,6 +20,7 @@
 //
 //	k.Keystroke()  // always the keys you pressed: "ctrl+c", "shift+a", "enter"
 //	k.String()     // the text it typed if there is any ("A"), else Keystroke()
+//	               // (a space is "space", not " ")
 //
 // In Bubble Tea you usually switch on msg.String(). A uv.Key also has
 // MatchString, which checks it against those names. Keys pressed together

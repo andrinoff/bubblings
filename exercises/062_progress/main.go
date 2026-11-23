@@ -2,7 +2,7 @@
 // as a pure drawing tool: you work out the percentage yourself and ask the
 // bar to draw it.
 //
-//	bar := progress.New(progress.WithWidth(30))
+//	bar := progress.New(progress.WithWidth(30), progress.WithFillCharacters('█', '░'))
 //	bar.ViewAs(0.25) // "██████░░░░░░░░░░░░░░░░░░░  25%"
 //
 // The percentage is a float64 between 0.0 (empty) and 1.0 (full), and the

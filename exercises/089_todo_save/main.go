@@ -22,6 +22,9 @@
 //	return m, save(m.todos)     // Bubble Tea runs it later, in the background
 //	return m, save(m.todos)()   // runs it right now, and isn't even a tea.Cmd
 //
+// If the compiler says "need type assertion", don't add one: drop the ()
+// instead.
+//
 // While saving, a spinner shows in the header. When savedMsg arrives, Update
 // has to remember the save is over, or the spinner keeps spinning forever.
 //
@@ -181,7 +184,8 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, tea.Batch(m.spinner.Tick, save(m.todos)())
 	case key.Matches(k, m.keys.Add):
 		m.mode = adding
-		return m, m.input.Focus()
+		cmd := m.input.Focus()
+		return m, cmd
 	case len(m.todos) == 0:
 	case key.Matches(k, m.keys.Up):
 		m.cursor = max(m.cursor-1, 0)
@@ -197,7 +201,8 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case key.Matches(k, m.keys.Edit):
 		m.mode = editing
 		m.input.SetValue(m.todos[m.cursor].text)
-		return m, m.input.Focus()
+		cmd := m.input.Focus()
+		return m, cmd
 	}
 	return m, nil
 }

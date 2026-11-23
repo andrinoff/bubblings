@@ -34,6 +34,7 @@
 //	│   [x] finish bubblings                                                       │
 //	│                                                                              │
 //	│ ★ All done! You built a real app, and finished bubblings! ★                  │
+//	│   Now go blow some bubbles of your own.                                      │
 //	...
 //
 // That's the whole course. Run it, play with it, and then go build
@@ -227,7 +228,8 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, tea.Batch(m.spinner.Tick, save(m.todos))
 	case key.Matches(k, m.keys.Add):
 		m.mode = adding
-		return m, m.input.Focus()
+		cmd := m.input.Focus()
+		return m, cmd
 	case len(vis) == 0:
 	case key.Matches(k, m.keys.Up):
 		m.cursor--
@@ -242,7 +244,8 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case key.Matches(k, m.keys.Edit):
 		m.mode = editing
 		m.input.SetValue(m.todos[vis[m.cursor]].text)
-		return m, m.input.Focus()
+		cmd := m.input.Focus()
+		return m, cmd
 	}
 	m.cursor = max(0, min(m.cursor, len(m.visible())-1))
 	return m, nil
