@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	"github.com/charmbracelet/colorprofile"
 	"github.com/charmbracelet/x/ansi"
 )
@@ -35,10 +36,10 @@ const banner = `
 const progressFile = ".progress.txt"
 
 var (
-	red    = lipgloss.NewStyle().Foreground(lipgloss.Red).Bold(true)
-	green  = lipgloss.NewStyle().Foreground(lipgloss.Green).Bold(true)
-	yellow = lipgloss.NewStyle().Foreground(lipgloss.Yellow)
-	pink   = lipgloss.NewStyle().Foreground(lipgloss.Color("#FF5FD2")).Bold(true)
+	red    = lipgloss.NewStyle().Foreground(tone.Coral).Bold(true)
+	green  = lipgloss.NewStyle().Foreground(tone.Julep).Bold(true)
+	yellow = lipgloss.NewStyle().Foreground(tone.Mustard)
+	pink   = lipgloss.NewStyle().Foreground(tone.Cheeky).Bold(true)
 	faint  = lipgloss.NewStyle().Faint(true)
 )
 

@@ -48,7 +48,8 @@ jobs:
       - name: upgrade
         run: |
           go get charm.land/bubbletea/v2@latest charm.land/bubbles/v2@latest \
-            charm.land/lipgloss/v2@latest github.com/charmbracelet/ultraviolet@latest
+            charm.land/lipgloss/v2@latest charm.land/tone@latest \
+            github.com/charmbracelet/ultraviolet@latest
           go mod tidy
           git diff go.mod
       - name: test
