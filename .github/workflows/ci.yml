@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Every Monday: catch upstream changes before learners do.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: exercises (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: gofmt
+        if: runner.os == 'Linux'
+        run: test -z "$(gofmt -l . | tee /dev/stderr)"
+      - name: vet
+        run: go vet . ./play
+      - name: test
+        run: go test -count=1 . ./play
+
+  latest-deps:
+    # The pinned versions are tested above. This job upgrades the Charm
+    # libraries to their newest releases and runs every exercise again, so a
+    # behavior change upstream shows up here instead of confusing learners.
+    name: exercises (latest Charm libraries)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: upgrade
+        run: |
+          go get charm.land/bubbletea/v2@latest charm.land/bubbles/v2@latest \
+            charm.land/lipgloss/v2@latest github.com/charmbracelet/ultraviolet@latest
+          go mod tidy
+          git diff go.mod
+      - name: test
+        run: go test -count=1 . ./play
