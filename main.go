@@ -157,24 +157,24 @@ func main() {
 	out := colorprofile.NewWriter(os.Stdout, os.Environ())
 	exs := all()
 
-	from := *start
-	if *only == 0 && from == 0 {
-		from = readProgress() + 1
-	}
-	if *only != 0 {
-		from = *only
-	}
-	if from < 1 || from > len(exs) {
-		if *only == 0 && *start == 0 && from == len(exs)+1 {
+	want := max(*only, *start)
+	if want == 0 {
+		last := readProgress()
+		i := slices.IndexFunc(exs, func(e Exercise) bool { return e.Number() > last })
+		if i < 0 {
 			fmt.Fprintln(out, done())
 			return
 		}
-		fmt.Fprintf(out, "%s there is no exercise %d (there are %d)\n", red.Render("Oops:"), from, len(exs))
+		want = exs[i].Number()
+	}
+	from := slices.IndexFunc(exs, func(e Exercise) bool { return e.Number() == want })
+	if from < 0 {
+		fmt.Fprintf(out, "%s there is no exercise %d\n", red.Render("Oops:"), want)
 		os.Exit(1)
 	}
 
 	fmt.Fprintln(out, pink.Render(banner))
-	for _, e := range exs[from-1:] {
+	for _, e := range exs[from:] {
 		if !run(out, e) {
 			return
 		}
