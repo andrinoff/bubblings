@@ -28,7 +28,7 @@ jobs:
           go-version-file: go.mod
       - name: gofmt
         if: runner.os == 'Linux'
-        run: test -z "$(gofmt -l . | tee /dev/stderr)"
+        run: test -z "$(gofmt -l . 2>/dev/null | tee /dev/stderr)"
       - name: vet
         run: go vet . ./play
       - name: test
