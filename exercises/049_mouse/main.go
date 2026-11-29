@@ -15,8 +15,10 @@
 //	        // msg.X is the column, msg.Y is the row
 //	    }
 //
-// X and Y count cells, starting at 0 in the top left corner of your view.
-// So the first line of your View is row 0, the second is row 1, and so on.
+// X and Y count cells, starting at 0 in the top left corner of the
+// terminal window. In the alt screen (remember 036?) your View starts
+// there too, so the first line of your View is row 0, the second is row 1,
+// and so on. That's why this program uses the alt screen.
 // To find out what was clicked, compare them with where you drew things.
 //
 // Two things are wrong here: the mouse is never switched on, and the
@@ -93,6 +95,7 @@ func (m model) View() tea.View {
 	s += helpStyle.Render(fmt.Sprintf("%d of %d cups filled • q: quit", filled, len(m.cups)))
 
 	v := tea.NewView(s)
+	v.AltScreen = true
 	v.MouseMode = ???
 	return v
 }

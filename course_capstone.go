@@ -38,7 +38,7 @@ var capstoneExercises = []Exercise{
 
 1 of 3 done • a add • space toggle • q quit`,
 		Keys: "a type:water space type:the space type:plants enter",
-		Hint: "When \"a\" is pressed, return m.input.Focus() instead of nil, and store what the textinput's Update gives back: m.input, cmd = m.input.Update(msg).",
+		Hint: "When \"a\" is pressed, return the command from m.input.Focus() instead of nil, and store what the textinput's Update gives back: m.input, cmd = m.input.Update(msg).",
 	},
 	{
 		Name: "086_todo_edit",

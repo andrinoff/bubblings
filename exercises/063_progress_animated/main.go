@@ -65,7 +65,8 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				return m, nil
 			}
 			m.installed++
-			return m, m.bar.IncrPercent(1.0 / float64(len(packages)))
+			cmd := m.bar.IncrPercent(1.0 / float64(len(packages)))
+			return m, cmd
 		case "q", "ctrl+c":
 			return m, tea.Quit
 		}

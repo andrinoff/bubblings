@@ -8,7 +8,8 @@
 //	    m.list.SetSize(msg.Width, msg.Height)
 //
 // Need room for something else on the screen? Subtract it. A list that
-// never gets a size is 0×0, and it shows only its title (or nothing).
+// never gets a size is 0×0: no title, no items, just a few scraps like
+// "5 items".
 //
 // SelectedItem returns the item under the cursor. It returns a list.Item,
 // the interface, so use a type assertion to get your own type back:

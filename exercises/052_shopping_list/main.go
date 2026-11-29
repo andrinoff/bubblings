@@ -13,7 +13,7 @@
 //
 // There's one last bug, and it's a classic. Deleting the last item in the
 // list leaves the cursor pointing past the end of the slice, and the next
-// key press crashes the program. Whenever the list shrinks, the cursor has
+// space or d crashes the program. Whenever the list shrinks, the cursor has
 // to stay inside it (and must not go below 0 when the list becomes empty).
 //
 // Bubblings moves to "Oat milk", marks it bought, deletes it, marks

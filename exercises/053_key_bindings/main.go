@@ -27,7 +27,7 @@
 // jump.Help().Desc is "jump". One binding drives both what the program does
 // and what it says it does.
 //
-// Every Bubbles component you'll meet has a KeyMap built from bindings
+// Every Bubbles component that reacts to keys has a KeyMap built from bindings
 // exactly like these, so you can rebind any of them.
 //
 // Our bubble counter has help text for "more", but no keys, so nothing can

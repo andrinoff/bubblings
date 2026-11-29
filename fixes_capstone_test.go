@@ -10,7 +10,7 @@ var _ = addFixes(map[string][]fix{
 		{"t := m.todos[m.cursor]\n\t\t\tt.done = !t.done", "m.todos[m.cursor].done = !m.todos[m.cursor].done"},
 	},
 	"085_todo_add": {
-		{"m.mode = typing\n\t\t\treturn m, nil", "m.mode = typing\n\t\t\treturn m, m.input.Focus()"},
+		{"m.mode = typing\n\t\t\treturn m, nil", "m.mode = typing\n\t\t\tcmd := m.input.Focus()\n\t\t\treturn m, cmd"},
 		{"\tm.input.Update(msg)", "\tm.input, cmd = m.input.Update(msg)"},
 	},
 	"086_todo_edit": {

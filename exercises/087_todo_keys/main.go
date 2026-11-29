@@ -146,7 +146,8 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.help.ShowAll = !m.help.ShowAll
 	case key.Matches(k, m.keys.Add):
 		m.mode = adding
-		return m, m.input.Focus()
+		cmd := m.input.Focus()
+		return m, cmd
 	case len(m.todos) == 0:
 	case key.Matches(k, m.keys.Up):
 		m.cursor = max(m.cursor-1, 0)
@@ -160,7 +161,8 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case key.Matches(k, m.keys.Edit):
 		m.mode = editing
 		m.input.SetValue(m.todos[m.cursor].text)
-		return m, m.input.Focus()
+		cmd := m.input.Focus()
+		return m, cmd
 	}
 	return m, nil
 }

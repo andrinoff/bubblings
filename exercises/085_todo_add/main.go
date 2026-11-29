@@ -21,14 +21,21 @@
 // send it. Focus() returns a command (it starts the cursor blinking), so
 // hand that command back to Bubble Tea:
 //
-//	return m, m.input.Focus()
+//	cmd := m.input.Focus()
+//	return m, cmd
+//
+// (Why two lines? Focus changes m.input through a pointer. Go doesn't
+// promise whether "return m, m.input.Focus()" copies m before or after
+// Focus runs, so call it first, then return.)
 //
 // Second, like every Bubbles component, its Update returns the NEW
 // textinput. If you don't store it, the letters you typed are thrown away:
 //
 //	m.input, cmd = m.input.Update(msg)
 //
-// Both are broken below. After pressing "a", typing "water the plants" and
+// Both are broken below. Fixing only one of them changes nothing you can
+// see: an unfocused input ignores keys, and an input whose Update result
+// you throw away forgets them. You need both. After pressing "a", typing "water the plants" and
 // pressing enter, the app should show:
 //
 //	 bubble todo
