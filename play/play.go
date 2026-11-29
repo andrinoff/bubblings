@@ -57,9 +57,11 @@ func Run(m tea.Model) {
 // Commands run concurrently in rounds. A command that takes longer than
 // roundTimeout is dropped, and at most maxRounds rounds run per step. This
 // keeps endless timers (spinners, blinking cursors) from running forever.
+// Like a real program, tea.Sequence runs its commands one at a time, and
+// the simulation stops as soon as the program quits.
 func Simulate(m tea.Model, steps [][]tea.Msg) tea.Model {
 	s := &sim{model: m}
-	s.pending = append(s.pending, m.Init())
+	s.queue(m.Init())
 	if s.send(tea.WindowSizeMsg{Width: Width, Height: Height}) {
 		return s.model
 	}
@@ -81,62 +83,129 @@ func Simulate(m tea.Model, steps [][]tea.Msg) tea.Model {
 
 type sim struct {
 	model   tea.Model
-	pending []tea.Cmd
+	pending []job
+}
+
+// A job is a command waiting to run, and how long it may take.
+type job struct {
+	cmd    tea.Cmd
+	budget time.Duration
+}
+
+// seqDone carries the messages of a tea.Sequence, in order.
+type seqDone []tea.Msg
+
+func (s *sim) queue(cmds ...tea.Cmd) {
+	for _, cmd := range cmds {
+		if cmd != nil {
+			s.pending = append(s.pending, job{cmd, roundTimeout})
+		}
+	}
 }
 
 // send delivers a message and reports whether the program quit.
 func (s *sim) send(msg tea.Msg) bool {
-	if msg == nil {
+	switch msg := msg.(type) {
+	case nil:
+		return false
+	case tea.QuitMsg:
+		return true
+	case seqDone:
+		for _, m := range msg {
+			if s.send(m) {
+				return true
+			}
+		}
 		return false
 	}
-	if _, ok := msg.(tea.QuitMsg); ok {
-		return true
-	}
-	if cmds, ok := cmdList(msg); ok {
-		s.pending = append(s.pending, cmds...)
+	if cmds, seq, ok := cmdList(msg); ok {
+		if seq {
+			s.pending = append(s.pending, sequence(cmds))
+		} else {
+			s.queue(cmds...)
+		}
 		return false
 	}
 	var cmd tea.Cmd
 	s.model, cmd = s.model.Update(msg)
-	s.pending = append(s.pending, cmd)
+	// Like a real program, stop right away when Update asks to quit.
+	if isQuit(cmd) {
+		return true
+	}
+	s.queue(cmd)
 	return false
 }
 
-func (s *sim) settle() bool {
-	for range maxRounds {
-		cmds := s.pending
-		s.pending = nil
-		var results []chan tea.Msg
+func isQuit(cmd tea.Cmd) bool {
+	return cmd != nil && reflect.ValueOf(cmd).Pointer() == reflect.ValueOf(tea.Quit).Pointer()
+}
+
+// sequence runs commands one after another, each within roundTimeout, and
+// stops at the first one that is too slow or quits.
+func sequence(cmds []tea.Cmd) job {
+	run := func() tea.Msg {
+		var msgs seqDone
 		for _, cmd := range cmds {
 			if cmd == nil {
 				continue
 			}
 			ch := make(chan tea.Msg, 1)
 			go func() { ch <- cmd() }()
-			results = append(results, ch)
+			select {
+			case msg := <-ch:
+				msgs = append(msgs, msg)
+				if _, ok := msg.(tea.QuitMsg); ok {
+					return msgs
+				}
+			case <-time.After(roundTimeout):
+				return msgs
+			}
 		}
-		if len(results) == 0 {
+		return msgs
+	}
+	return job{run, time.Duration(len(cmds)+1) * roundTimeout}
+}
+
+func (s *sim) settle() bool {
+	for range maxRounds {
+		jobs := s.pending
+		s.pending = nil
+		if len(jobs) == 0 {
 			return false
 		}
-		deadline := time.After(roundTimeout)
-		expired := false
-		msgs := make([]tea.Msg, len(results))
+		start := time.Now()
+		type result struct {
+			msg tea.Msg
+			at  time.Time
+		}
+		results := make([]chan result, len(jobs))
+		for i, j := range jobs {
+			ch := make(chan result, 1)
+			go func() {
+				msg := j.cmd()
+				ch <- result{msg, time.Now()}
+			}()
+			results[i] = ch
+		}
+		got := make([]result, len(jobs))
+		quitAt := time.Time{}
 		for i, ch := range results {
-			if !expired {
-				select {
-				case msgs[i] = <-ch:
-					continue
-				case <-deadline:
-					expired = true
-				}
-			}
+			wait := time.Until(start.Add(jobs[i].budget))
 			select {
-			case msgs[i] = <-ch:
-			default:
+			case got[i] = <-ch:
+				if _, ok := got[i].msg.(tea.QuitMsg); ok && (quitAt.IsZero() || got[i].at.Before(quitAt)) {
+					quitAt = got[i].at
+				}
+			case <-time.After(max(wait, 0)):
 			}
 		}
-		for _, msg := range msgs {
-			if s.send(msg) {
+		for _, r := range got {
+			// A real program exits on the first QuitMsg, so anything that
+			// finished after it is never seen.
+			if !quitAt.IsZero() && r.at.After(quitAt) {
+				continue
+			}
+			if s.send(r.msg) {
 				return true
 			}
 		}
@@ -144,17 +213,18 @@ func (s *sim) settle() bool {
 	return false
 }
 
-// cmdList unpacks tea.Batch and tea.Sequence messages.
-func cmdList(msg tea.Msg) ([]tea.Cmd, bool) {
+// cmdList unpacks tea.Batch and tea.Sequence messages, and reports whether
+// it was a sequence.
+func cmdList(msg tea.Msg) (cmds []tea.Cmd, seq, ok bool) {
 	v := reflect.ValueOf(msg)
 	if v.Kind() != reflect.Slice || v.Type().Elem() != reflect.TypeFor[tea.Cmd]() {
-		return nil, false
+		return nil, false, false
 	}
-	cmds := make([]tea.Cmd, v.Len())
+	cmds = make([]tea.Cmd, v.Len())
 	for i := range cmds {
 		cmds[i] = v.Index(i).Interface().(tea.Cmd)
 	}
-	return cmds, true
+	return cmds, v.Type().Name() == "sequenceMsg", true
 }
 
 var namedKeys = map[string]rune{

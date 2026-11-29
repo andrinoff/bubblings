@@ -50,9 +50,10 @@ func TestSimulate(t *testing.T) {
 	if c.n != 2 {
 		t.Errorf("n = %d, want 2 (keys after quit must be ignored)", c.n)
 	}
-	// Two ticks from the batch, each re-armed for the rest of the rounds.
-	if c.ticks != 2*maxRounds {
-		t.Errorf("ticks = %d, want %d", c.ticks, 2*maxRounds)
+	// The first round unpacks the batch, then two ticks re-arm for the rest
+	// of the rounds. Nothing runs after ctrl+c quits.
+	if want := 2 * (maxRounds - 1); c.ticks != want {
+		t.Errorf("ticks = %d, want %d", c.ticks, want)
 	}
 }
 
@@ -100,5 +101,49 @@ func TestParse(t *testing.T) {
 	}
 	if _, err := Parse("hyper+x"); err == nil {
 		t.Error("expected an error for an unknown modifier")
+	}
+}
+
+type logModel struct{ log []string }
+
+type stepMsg string
+
+func step(name string, d time.Duration) tea.Cmd {
+	return func() tea.Msg { time.Sleep(d); return stepMsg(name) }
+}
+
+func (m logModel) Init() tea.Cmd { return nil }
+func (m logModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+	switch msg := msg.(type) {
+	case stepMsg:
+		m.log = append(m.log, string(msg))
+	case tea.KeyPressMsg:
+		m.log = append(m.log, msg.String())
+		switch msg.String() {
+		case "s":
+			return m, tea.Sequence(step("slow", 50*time.Millisecond), step("fast", 0), tea.Quit, step("never", 0))
+		case "b":
+			return m, tea.Batch(step("slow", 100*time.Millisecond), tea.Quit)
+		case "q":
+			return m, tea.Quit
+		}
+	}
+	return m, nil
+}
+func (m logModel) View() tea.View { return tea.NewView(strings.Join(m.log, " ")) }
+
+func TestSimulateQuit(t *testing.T) {
+	for script, want := range map[string]string{
+		"s x":      "s slow fast",
+		"b x":      "b",
+		"type:aqb": "a q",
+	} {
+		steps, err := Parse(script)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := Simulate(logModel{}, steps).View().Content; got != want {
+			t.Errorf("%s: got %q, want %q", script, got, want)
+		}
 	}
 }
