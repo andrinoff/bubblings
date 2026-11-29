@@ -42,11 +42,12 @@ import (
 	"strings"
 
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 )
 
 func main() {
-	pink := lipgloss.NewStyle().Foreground(lipgloss.Color("#FF5FD2")).Bold(true)
-	purple := lipgloss.NewStyle().Foreground(lipgloss.Color("#7D56F4"))
+	pink := lipgloss.NewStyle().Foreground(tone.Cheeky).Bold(true)
+	purple := lipgloss.NewStyle().Foreground(tone.Charple)
 
 	title := pink.Render("バブルティー bubble tea")
 	underline := purple.Render(strings.Repeat("~", len(title)))
@@ -57,7 +58,7 @@ func main() {
 	card := lipgloss.NewStyle().
 		Padding(0, 1).
 		Border(lipgloss.NormalBorder()).
-		BorderForeground(lipgloss.Color("#7D56F4")).
+		BorderForeground(tone.Charple).
 		Render("3 flavors\n2 sizes")
 
 	w := len(card)

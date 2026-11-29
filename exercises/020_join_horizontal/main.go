@@ -32,17 +32,18 @@ import (
 	"strings"
 
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 )
 
 func main() {
 	sales := []int{2, 3, 4, 5}
 	days := []string{"Mo", "Tu", "We", "Th"}
-	colors := []string{"#7D56F4", "#AD58B4", "#D75FB4", "#FF5FD2"}
+	colors := []tone.Key{tone.Charple, tone.Urchin, tone.Macaron, tone.Cheeky}
 
 	var bars []string
 	for i, n := range sales {
 		bar := lipgloss.NewStyle().
-			Foreground(lipgloss.Color(colors[i])).
+			Foreground(colors[i]).
 			MarginRight(1).
 			Render(strings.TrimSuffix(strings.Repeat("██\n", n), "\n"))
 		bars = append(bars, bar)

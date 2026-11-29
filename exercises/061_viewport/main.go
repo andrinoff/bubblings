@@ -40,14 +40,15 @@ import (
 	"charm.land/bubbles/v2/viewport"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	"github.com/andrinoff/bubblings/play"
 )
 
 var (
-	titleStyle = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("#FF5FD2"))
+	titleStyle = lipgloss.NewStyle().Bold(true).Foreground(tone.Cheeky)
 	boxStyle   = lipgloss.NewStyle().
 			Border(lipgloss.RoundedBorder()).
-			BorderForeground(lipgloss.Color("#5F5FFF")).
+			BorderForeground(tone.Guppy).
 			Padding(0, 1)
 	helpStyle = lipgloss.NewStyle().Faint(true)
 )

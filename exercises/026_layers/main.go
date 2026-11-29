@@ -43,10 +43,11 @@ import (
 	"strings"
 
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 )
 
 func main() {
-	dots := lipgloss.NewStyle().Foreground(lipgloss.Color("#5A4A8A"))
+	dots := lipgloss.NewStyle().Foreground(tone.Jelly)
 	row := strings.TrimSpace(strings.Repeat("· ", 18))
 	desk := dots.Render(strings.TrimSuffix(strings.Repeat(row+"\n", 8), "\n"))
 
@@ -54,14 +55,14 @@ func main() {
 		Width(16).
 		Padding(0, 1).
 		Border(lipgloss.RoundedBorder()).
-		BorderForeground(lipgloss.Color("#7D56F4"))
+		BorderForeground(tone.Charple)
 
 	chat := window.Render("chat\nhi!\nhow are you?")
 	alert := window.
 		Width(20).
-		Foreground(lipgloss.Color("#FFFDF5")).
-		Background(lipgloss.Color("#AD58B4")).
-		BorderForeground(lipgloss.Color("#FF5FD2")).
+		Foreground(tone.Butter).
+		Background(tone.Urchin).
+		BorderForeground(tone.Cheeky).
 		Render("new message!\nfrom: gopher")
 
 	comp := lipgloss.NewCompositor(

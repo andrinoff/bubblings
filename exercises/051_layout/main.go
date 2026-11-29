@@ -37,18 +37,19 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	"github.com/andrinoff/bubblings/play"
 )
 
 var (
 	headerStyle = lipgloss.NewStyle().
 			Bold(true).
-			Foreground(lipgloss.Color("#FF5FD2")).
+			Foreground(tone.Cheeky).
 			Border(lipgloss.NormalBorder(), false, false, true, false).
-			BorderForeground(lipgloss.Color("#5F5FFF"))
+			BorderForeground(tone.Guppy)
 	bodyStyle = lipgloss.NewStyle().
 			Border(lipgloss.RoundedBorder()).
-			BorderForeground(lipgloss.Color("#5FD7FF")).
+			BorderForeground(tone.Lichen).
 			Align(lipgloss.Center, lipgloss.Center)
 	helpStyle = lipgloss.NewStyle().Faint(true)
 )

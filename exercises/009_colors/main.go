@@ -23,6 +23,17 @@
 // libraries. (Careful: if lipgloss.Color can't understand your string, it
 // quietly gives you "no color" rather than crashing.)
 //
+// One of those libraries is CharmTone (charm.land/tone), the palette Charm
+// uses for its own apps. Every CharmTone color has a name, and each one is
+// a tone.Key, which already IS a color.Color. No lipgloss.Color needed:
+//
+//	lipgloss.NewStyle().Foreground(tone.Cheeky)   // a pink
+//	lipgloss.NewStyle().Background(tone.Charple)  // Charm's purple
+//
+// Names are easier to read and remember than hex codes, and they keep an
+// app's colors consistent, so the rest of bubblings uses CharmTone. (Look at
+// "mint" below.)
+//
 // Fix the colors so the program compiles and prints:
 //
 //	strawberry
@@ -30,12 +41,15 @@
 //	mint
 package main
 
-import "charm.land/lipgloss/v2"
+import (
+	"charm.land/lipgloss/v2"
+	"charm.land/tone"
+)
 
 func main() {
 	strawberry := lipgloss.NewStyle().Foreground("#FF5F87")
 	grape := lipgloss.NewStyle().Foreground("#AF87FF")
-	mint := lipgloss.NewStyle().Foreground(lipgloss.Color("#5FFFAF"))
+	mint := lipgloss.NewStyle().Foreground(tone.Bok)
 
 	lipgloss.Println(strawberry.Render("strawberry"))
 	lipgloss.Println(grape.Render("grape"))

@@ -48,11 +48,12 @@ package main
 import (
 	"charm.land/lipgloss/v2"
 	"charm.land/lipgloss/v2/tree"
+	"charm.land/tone"
 )
 
 func main() {
-	folder := lipgloss.NewStyle().Foreground(lipgloss.Color("#FF5FD2")).Bold(true)
-	branch := lipgloss.NewStyle().Foreground(lipgloss.Color("#7D56F4")).PaddingRight(1)
+	folder := lipgloss.NewStyle().Foreground(tone.Cheeky).Bold(true)
+	branch := lipgloss.NewStyle().Foreground(tone.Charple).PaddingRight(1)
 
 	t := tree.Root("bubblings").
 		Child(

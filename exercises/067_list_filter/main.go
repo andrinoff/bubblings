@@ -31,10 +31,11 @@ import (
 	"charm.land/bubbles/v2/list"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	"github.com/andrinoff/bubblings/play"
 )
 
-var choiceStyle = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("#FFAF5F"))
+var choiceStyle = lipgloss.NewStyle().Bold(true).Foreground(tone.Tang)
 
 type fruit struct {
 	name, about string

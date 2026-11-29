@@ -34,11 +34,12 @@ import (
 	"charm.land/bubbles/v2/stopwatch"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	"github.com/andrinoff/bubblings/play"
 )
 
 var (
-	timeStyle = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("#5FD7FF"))
+	timeStyle = lipgloss.NewStyle().Bold(true).Foreground(tone.Lichen)
 	helpStyle = lipgloss.NewStyle().Faint(true)
 )
 

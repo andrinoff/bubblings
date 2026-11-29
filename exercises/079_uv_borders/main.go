@@ -8,7 +8,7 @@
 // each Side is some Content plus a Style. Border.Style(s) gives you back a
 // copy of the border with every side styled:
 //
-//	pink := uv.RoundedBorder().Style(uv.Style{Fg: lipgloss.Color("#FF5FD2")})
+//	pink := uv.RoundedBorder().Style(uv.Style{Fg: tone.Cheeky})
 //
 // Two Go details trip people up here:
 //
@@ -37,6 +37,7 @@ import (
 	"fmt"
 
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	uv "github.com/charmbracelet/ultraviolet"
 )
 
@@ -44,11 +45,11 @@ func main() {
 	scr := uv.NewScreenBuffer(16, 3)
 	area := scr.Bounds()
 
-	uv.RoundedBorder().Style(uv.Style{Fg: lipgloss.Color("#FF5FD2")}).Draw(scr, area)
+	uv.RoundedBorder().Style(uv.Style{Fg: tone.Cheeky}).Draw(scr, area)
 
 	// The content goes inside the border.
 	inner := area
-	text := lipgloss.NewStyle().Foreground(lipgloss.Color("#04B575")).Render(" inside a box")
+	text := lipgloss.NewStyle().Foreground(tone.Guac).Render(" inside a box")
 	uv.NewStyledString(text).Draw(scr, inner)
 
 	fmt.Println(scr.Render())

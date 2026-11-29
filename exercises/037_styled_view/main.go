@@ -31,16 +31,17 @@ package main
 import (
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	"github.com/andrinoff/bubblings/play"
 )
 
 var (
-	pink       = lipgloss.Color("#FF5FD2")
+	pink       = tone.Cheeky
 	titleStyle = lipgloss.NewStyle().Bold(true).MarginBottom(1)
 	itemStyle  = lipgloss.NewStyle().PaddingLeft(2)
 	cardStyle  = lipgloss.NewStyle().
 			Border(lipgloss.RoundedBorder()).
-			BorderForeground(lipgloss.Color("#5F5FFF")).
+			BorderForeground(tone.Guppy).
 			Padding(0, 1)
 	helpStyle = lipgloss.NewStyle().Faint(true)
 )

@@ -44,6 +44,7 @@ package main
 import (
 	"charm.land/lipgloss/v2"
 	"charm.land/lipgloss/v2/list"
+	"charm.land/tone"
 )
 
 func arrow(index int) string {
@@ -53,8 +54,8 @@ func arrow(index int) string {
 func main() {
 	// A custom EnumeratorStyle replaces the default one, which had a space
 	// after the enumerator. So we add that space back with PaddingRight.
-	pink := lipgloss.NewStyle().Foreground(lipgloss.Color("#FF5FD2")).PaddingRight(1)
-	purple := lipgloss.NewStyle().Foreground(lipgloss.Color("#7D56F4")).PaddingRight(1)
+	pink := lipgloss.NewStyle().Foreground(tone.Cheeky).PaddingRight(1)
+	purple := lipgloss.NewStyle().Foreground(tone.Charple).PaddingRight(1)
 
 	milk := list.New("classic", "taro").Enumerator(arrow).EnumeratorStyle(pink)
 	fruit := list.New("passion fruit", "lychee").Enumerator(arrow).EnumeratorStyle(pink)

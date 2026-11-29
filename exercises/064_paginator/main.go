@@ -37,11 +37,12 @@ import (
 	"charm.land/bubbles/v2/paginator"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	"github.com/andrinoff/bubblings/play"
 )
 
 var (
-	titleStyle = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("#FF5FD2"))
+	titleStyle = lipgloss.NewStyle().Bold(true).Foreground(tone.Cheeky)
 	helpStyle  = lipgloss.NewStyle().Faint(true)
 )
 
@@ -58,8 +59,8 @@ type model struct {
 func newModel() model {
 	p := paginator.New(paginator.WithPerPage(4))
 	p.Type = paginator.Dots
-	p.ActiveDot = lipgloss.NewStyle().Foreground(lipgloss.Color("#FF5FD2")).Render("•")
-	p.InactiveDot = lipgloss.NewStyle().Foreground(lipgloss.Color("#626262")).Render("○")
+	p.ActiveDot = lipgloss.NewStyle().Foreground(tone.Cheeky).Render("•")
+	p.InactiveDot = lipgloss.NewStyle().Foreground(tone.Oyster).Render("○")
 	// ??? tell the paginator how many items there are
 	return model{pages: p}
 }

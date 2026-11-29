@@ -40,6 +40,7 @@ import (
 	"strings"
 
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	uv "github.com/charmbracelet/ultraviolet"
 	"github.com/charmbracelet/ultraviolet/layout"
 	"github.com/charmbracelet/ultraviolet/screen"
@@ -53,10 +54,10 @@ type stat struct {
 var stats = []stat{{"cpu", 42}, {"mem", 73}, {"disk", 12}}
 
 var (
-	pink   = lipgloss.Color("#FF5FD2")
-	purple = lipgloss.Color("#7D56F4")
-	green  = lipgloss.Color("#04B575")
-	gray   = lipgloss.Color("#3C3C3C")
+	pink   = tone.Cheeky
+	purple = tone.Charple
+	green  = tone.Guac
+	gray   = tone.Char
 )
 
 // barChart builds the bars in a buffer of their own, one row per stat.

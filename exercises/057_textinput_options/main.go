@@ -34,12 +34,13 @@ import (
 	"charm.land/bubbles/v2/textinput"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	"github.com/andrinoff/bubblings/play"
 )
 
 var (
-	titleStyle = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("#FFD75F"))
-	countStyle = lipgloss.NewStyle().Foreground(lipgloss.Color("#626262"))
+	titleStyle = lipgloss.NewStyle().Bold(true).Foreground(tone.Mustard)
+	countStyle = lipgloss.NewStyle().Foreground(tone.Oyster)
 	helpStyle  = lipgloss.NewStyle().Faint(true)
 )
 

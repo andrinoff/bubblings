@@ -43,14 +43,14 @@ package main
 import (
 	"fmt"
 
-	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	uv "github.com/charmbracelet/ultraviolet"
 )
 
 func main() {
 	buf := uv.NewBuffer(12, 4)
 
-	dot := &uv.Cell{Content: ".", Width: 1, Style: uv.Style{Fg: lipgloss.Color("#7D56F4")}}
+	dot := &uv.Cell{Content: ".", Width: 1, Style: uv.Style{Fg: tone.Charple}}
 	buf.Fill(dot)
 
 	// From (2,1) to (10,3).
@@ -61,7 +61,7 @@ func main() {
 	for i, r := range "hole" {
 		x := hole.Min.X + 2 + i
 		y := hole.Max.Y - 1
-		buf.SetCell(x, y, &uv.Cell{Content: string(r), Width: 1, Style: uv.Style{Fg: lipgloss.Color("#FF5FD2")}})
+		buf.SetCell(x, y, &uv.Cell{Content: string(r), Width: 1, Style: uv.Style{Fg: tone.Cheeky}})
 	}
 
 	fmt.Println(buf.Render())

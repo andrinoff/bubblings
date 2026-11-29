@@ -44,13 +44,14 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	"github.com/andrinoff/bubblings/play"
 )
 
 var (
-	pink  = lipgloss.Color("#FF5FD2")
-	cream = lipgloss.Color("#FFFDF5")
-	grey  = lipgloss.Color("#767676")
+	pink  = tone.Cheeky
+	cream = tone.Butter
+	grey  = tone.Squid
 
 	titleStyle    = lipgloss.NewStyle().Bold(true).Foreground(cream).Background(pink).Padding(0, 1)
 	cursorStyle   = lipgloss.NewStyle().Foreground(pink).Bold(true)

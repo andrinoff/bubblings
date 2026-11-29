@@ -33,13 +33,16 @@
 //	after
 package main
 
-import "charm.land/lipgloss/v2"
+import (
+	"charm.land/lipgloss/v2"
+	"charm.land/tone"
+)
 
 func main() {
 	badge := lipgloss.NewStyle().
 		Bold(true).
-		Foreground(lipgloss.Color("#FFFDF5")).
-		Background(lipgloss.Color("#7D56F4")).
+		Foreground(tone.Butter).
+		Background(tone.Charple).
 		PaddingChar('.').
 		// We want 2 rows above and below the text, and 8 columns on
 		// each side of it.

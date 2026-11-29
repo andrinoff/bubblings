@@ -34,14 +34,17 @@
 //	╰────────────────────────────╯
 package main
 
-import "charm.land/lipgloss/v2"
+import (
+	"charm.land/lipgloss/v2"
+	"charm.land/tone"
+)
 
 func main() {
 	card := lipgloss.NewStyle().
-		Foreground(lipgloss.Color("#FFFDF5")).
+		Foreground(tone.Butter).
 		Padding(1, 2).
 		Border(lipgloss.RoundedBorder()).
-		BorderForeground(lipgloss.Color("#FF5FD2")).
+		BorderForeground(tone.Cheeky).
 		Width(24) // 24 for the text. Border and padding get added on top, right?
 
 	fact := "Bubble tea was invented in Taiwan in the 1980s. " +

@@ -30,27 +30,30 @@
 //	    ~ thank you ~
 package main
 
-import "charm.land/lipgloss/v2"
+import (
+	"charm.land/lipgloss/v2"
+	"charm.land/tone"
+)
 
 func main() {
 	header := lipgloss.NewStyle().
 		Bold(true).
-		Foreground(lipgloss.Color("#FF5FD2")).
+		Foreground(tone.Cheeky).
 		Padding(0, 1).
 		Border(lipgloss.RoundedBorder()).
-		BorderForeground(lipgloss.Color("#7D56F4")).
+		BorderForeground(tone.Charple).
 		Render("BUBBLE TEA HOUSE")
 
 	// Align centers the lines INSIDE this block. JoinVertical will then
 	// center the whole block under the header.
 	order := lipgloss.NewStyle().
-		Foreground(lipgloss.Color("#FFFDF5")).
+		Foreground(tone.Butter).
 		Align(lipgloss.Center).
 		Render("1x taro, 2x mango\ntotal: $13")
 
 	footer := lipgloss.NewStyle().
 		Italic(true).
-		Foreground(lipgloss.Color("#AD58B4")).
+		Foreground(tone.Urchin).
 		Render("~ thank you ~")
 
 	receipt := header + order + footer

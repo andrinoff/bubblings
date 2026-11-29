@@ -9,7 +9,7 @@
 // width includes the number at the end. There are options to change the
 // look, like colors and the characters used:
 //
-//	progress.WithColors(lipgloss.Color("#FF5FD2"), lipgloss.Color("#5FD7FF"))
+//	progress.WithColors(tone.Cheeky, tone.Lichen)
 //	progress.WithFillCharacters('█', '░')
 //	progress.WithoutPercentage()
 //
@@ -37,12 +37,13 @@ import (
 	"charm.land/bubbles/v2/progress"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	"github.com/andrinoff/bubblings/play"
 )
 
 var (
-	titleStyle = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("#FF5FD2"))
-	doneStyle  = lipgloss.NewStyle().Foreground(lipgloss.Color("#5FFF87"))
+	titleStyle = lipgloss.NewStyle().Bold(true).Foreground(tone.Cheeky)
+	doneStyle  = lipgloss.NewStyle().Foreground(tone.Julep)
 	helpStyle  = lipgloss.NewStyle().Faint(true)
 )
 
@@ -90,7 +91,7 @@ func (m model) View() tea.View {
 func main() {
 	bar := progress.New(
 		progress.WithWidth(30),
-		progress.WithColors(lipgloss.Color("#FF5FD2"), lipgloss.Color("#5FD7FF")),
+		progress.WithColors(tone.Cheeky, tone.Lichen),
 		progress.WithFillCharacters(progress.DefaultFullCharFullBlock, progress.DefaultEmptyCharBlock),
 	)
 	play.Run(model{bar: bar})

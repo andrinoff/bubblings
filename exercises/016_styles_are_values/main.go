@@ -37,17 +37,20 @@
 //	╰──────────────────────────╯
 package main
 
-import "charm.land/lipgloss/v2"
+import (
+	"charm.land/lipgloss/v2"
+	"charm.land/tone"
+)
 
 func main() {
 	card := lipgloss.NewStyle().
 		Width(28).
 		Padding(0, 1).
 		Border(lipgloss.RoundedBorder()).
-		BorderForeground(lipgloss.Color("#7D56F4"))
+		BorderForeground(tone.Charple)
 
 	alert := card
-	alert = alert.BorderForeground(lipgloss.Color("#FF5F87"))
+	alert = alert.BorderForeground(tone.Coral)
 	alert.Border(lipgloss.DoubleBorder())
 
 	// The footer has its own italic look. Use Inherit so it gets everything

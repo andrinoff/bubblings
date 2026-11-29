@@ -41,14 +41,14 @@ import (
 	"fmt"
 	"image/color"
 
-	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	uv "github.com/charmbracelet/ultraviolet"
 	"github.com/charmbracelet/ultraviolet/layout"
 )
 
 // paint fills area with the letter s on a colored background.
 func paint(buf *uv.Buffer, area uv.Rectangle, s string, bg color.Color) {
-	cell := &uv.Cell{Content: s, Width: 1, Style: uv.Style{Fg: lipgloss.Color("#FFFDF5"), Bg: bg}}
+	cell := &uv.Cell{Content: s, Width: 1, Style: uv.Style{Fg: tone.Butter, Bg: bg}}
 	buf.FillArea(cell, area)
 }
 
@@ -66,10 +66,10 @@ func main() {
 		Split(body).
 		Assign(&sidebar, &content)
 
-	paint(buf, header, "H", lipgloss.Color("#7D56F4"))
-	paint(buf, sidebar, "s", lipgloss.Color("#04B575"))
-	paint(buf, content, ".", lipgloss.Color("#3C3C3C"))
-	paint(buf, footer, "F", lipgloss.Color("#FF5FD2"))
+	paint(buf, header, "H", tone.Charple)
+	paint(buf, sidebar, "s", tone.Guac)
+	paint(buf, content, ".", tone.Char)
+	paint(buf, footer, "F", tone.Cheeky)
 
 	fmt.Println(buf.Render())
 }

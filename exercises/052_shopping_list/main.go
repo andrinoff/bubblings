@@ -30,16 +30,17 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	"github.com/andrinoff/bubblings/play"
 )
 
 var (
-	titleStyle  = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("#FF5FD2")).MarginBottom(1)
-	cursorStyle = lipgloss.NewStyle().Foreground(lipgloss.Color("#FFD75F"))
+	titleStyle  = lipgloss.NewStyle().Bold(true).Foreground(tone.Cheeky).MarginBottom(1)
+	cursorStyle = lipgloss.NewStyle().Foreground(tone.Mustard)
 	boughtStyle = lipgloss.NewStyle().Strikethrough(true).Faint(true)
-	statusStyle = lipgloss.NewStyle().Italic(true).Foreground(lipgloss.Color("#5FD7FF"))
+	statusStyle = lipgloss.NewStyle().Italic(true).Foreground(tone.Lichen)
 	helpStyle   = lipgloss.NewStyle().Faint(true)
-	byeStyle    = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("#5FFF87"))
+	byeStyle    = lipgloss.NewStyle().Bold(true).Foreground(tone.Julep)
 )
 
 type item struct {

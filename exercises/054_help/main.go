@@ -45,10 +45,11 @@ import (
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	"github.com/andrinoff/bubblings/play"
 )
 
-var selectedStyle = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("#FF5FD2"))
+var selectedStyle = lipgloss.NewStyle().Bold(true).Foreground(tone.Cheeky)
 
 type keyMap struct {
 	Up   key.Binding

@@ -12,8 +12,8 @@ var _ = addFixes(map[string][]fix{
 	},
 	"079_uv_borders": {
 		{
-			"\tuv.RoundedBorder().Style(uv.Style{Fg: lipgloss.Color(\"#FF5FD2\")}).Draw(scr, area)",
-			"\tborder := uv.RoundedBorder().Style(uv.Style{Fg: lipgloss.Color(\"#FF5FD2\")})\n\tborder.Draw(scr, area)",
+			"\tuv.RoundedBorder().Style(uv.Style{Fg: tone.Cheeky}).Draw(scr, area)",
+			"\tborder := uv.RoundedBorder().Style(uv.Style{Fg: tone.Cheeky})\n\tborder.Draw(scr, area)",
 		},
 		{"inner := area\n", "inner := area.Inset(1)\n"},
 	},

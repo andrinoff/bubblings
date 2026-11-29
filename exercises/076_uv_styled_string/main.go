@@ -33,14 +33,15 @@ import (
 	"fmt"
 
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	uv "github.com/charmbracelet/ultraviolet"
 )
 
 func main() {
 	badge := lipgloss.NewStyle().
 		Border(lipgloss.RoundedBorder()).
-		BorderForeground(lipgloss.Color("#FF5FD2")).
-		Foreground(lipgloss.Color("#04B575")).
+		BorderForeground(tone.Cheeky).
+		Foreground(tone.Guac).
 		Bold(true).
 		Padding(0, 1).
 		Render("uv rocks")

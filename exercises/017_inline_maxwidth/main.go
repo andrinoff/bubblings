@@ -31,7 +31,10 @@
 //	from ferris
 package main
 
-import "charm.land/lipgloss/v2"
+import (
+	"charm.land/lipgloss/v2"
+	"charm.land/tone"
+)
 
 func main() {
 	messages := []string{
@@ -41,7 +44,7 @@ func main() {
 	}
 
 	preview := lipgloss.NewStyle().
-		Foreground(lipgloss.Color("#FFA0E0")).
+		Foreground(tone.Blush).
 		Width(24) // ??? we want ONE line per message, at most 24 cells wide
 
 	for _, m := range messages {
@@ -49,7 +52,7 @@ func main() {
 	}
 
 	// MaxHeight only keeps the first lines. Great for "the rest is hidden".
-	inbox := lipgloss.NewStyle().Foreground(lipgloss.Color("#7D56F4")).MaxHeight(3)
+	inbox := lipgloss.NewStyle().Foreground(tone.Charple).MaxHeight(3)
 	lipgloss.Println("--- inbox ---")
 	lipgloss.Println(inbox.Render("3 new messages\nfrom gopher\nfrom ferris\nfrom charm"))
 }

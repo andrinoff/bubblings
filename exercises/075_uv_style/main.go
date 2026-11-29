@@ -9,7 +9,8 @@
 //		Attrs          uint8         // bold, italic, faint... as bit flags
 //	}
 //
-// Any color.Color works for Fg and Bg, so lipgloss.Color("#FF5FD2") is fine.
+// Any color.Color works for Fg and Bg, so tone.Cheeky or
+// lipgloss.Color("#FF79D0") are both fine.
 //
 // Attrs is the interesting one. It's a single number where each attribute is
 // one bit:
@@ -42,14 +43,14 @@ package main
 import (
 	"fmt"
 
-	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	uv "github.com/charmbracelet/ultraviolet"
 )
 
 func main() {
 	style := uv.Style{
-		Fg:    lipgloss.Color("#FFFDF5"),
-		Bg:    lipgloss.Color("#7D56F4"),
+		Fg:    tone.Butter,
+		Bg:    tone.Charple,
 		Attrs: uv.AttrBold & uv.AttrItalic,
 	}
 

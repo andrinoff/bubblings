@@ -47,10 +47,11 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	uv "github.com/charmbracelet/ultraviolet"
 )
 
-var quitStyle = lipgloss.NewStyle().Foreground(lipgloss.Color("#FF5F87")).Bold(true)
+var quitStyle = lipgloss.NewStyle().Foreground(tone.Coral).Bold(true)
 
 func main() {
 	keys := []uv.Key{

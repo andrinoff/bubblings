@@ -8,7 +8,7 @@
 // A Context remembers a STYLE and a POSITION, like a pen that remembers its
 // ink color and where it is on the paper.
 //
-//	ctx.SetForeground(lipgloss.Color("#FF5FD2"))   // change the ink
+//	ctx.SetForeground(tone.Cheeky)   // change the ink
 //	ctx.SetBold(true)
 //	ctx.DrawString("hi", 3, 0)    // draw at column 3, row 0 (cut off at the edge)
 //
@@ -34,7 +34,7 @@ package main
 import (
 	"fmt"
 
-	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	uv "github.com/charmbracelet/ultraviolet"
 	"github.com/charmbracelet/ultraviolet/screen"
 )
@@ -43,11 +43,11 @@ func main() {
 	scr := uv.NewScreenBuffer(31, 5)
 	ctx := screen.NewContext(scr)
 
-	ctx.SetForeground(lipgloss.Color("#FF5FD2"))
+	ctx.SetForeground(tone.Cheeky)
 	ctx.SetBold(true)
 	ctx.DrawString("ULTRAVIOLET", 2, 0)
 
-	ctx.SetForeground(lipgloss.Color("#04B575"))
+	ctx.SetForeground(tone.Guac)
 	ctx.SetBold(false)
 	// ??? the pen is still at (0, 0). Move it to the start of row 2.
 	fmt.Fprintln(ctx, "cells:", scr.Width()*scr.Height())

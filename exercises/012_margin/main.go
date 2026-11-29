@@ -25,13 +25,16 @@
 //	...**mango**...
 package main
 
-import "charm.land/lipgloss/v2"
+import (
+	"charm.land/lipgloss/v2"
+	"charm.land/tone"
+)
 
 func main() {
 	flavor := lipgloss.NewStyle().
 		Bold(true).
-		Foreground(lipgloss.Color("#FFFDF5")).
-		Background(lipgloss.Color("#AD58B4")).
+		Foreground(tone.Butter).
+		Background(tone.Urchin).
 		PaddingChar('*').
 		MarginChar('.').
 		Padding(0, 2).

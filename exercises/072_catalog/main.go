@@ -37,12 +37,13 @@ import (
 	"charm.land/bubbles/v2/list"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	"github.com/andrinoff/bubblings/play"
 )
 
 var (
-	nameStyle = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("#FF5FD2"))
-	infoStyle = lipgloss.NewStyle().Foreground(lipgloss.Color("#B2B2B2"))
+	nameStyle = lipgloss.NewStyle().Bold(true).Foreground(tone.Cheeky)
+	infoStyle = lipgloss.NewStyle().Foreground(tone.Smoke)
 )
 
 type library struct {

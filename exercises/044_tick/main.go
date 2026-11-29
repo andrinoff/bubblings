@@ -35,12 +35,13 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	"github.com/andrinoff/bubblings/play"
 )
 
 var (
-	waitStyle  = lipgloss.NewStyle().Foreground(lipgloss.Color("#FFD75F"))
-	readyStyle = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("#5FFF87"))
+	waitStyle  = lipgloss.NewStyle().Foreground(tone.Mustard)
+	readyStyle = lipgloss.NewStyle().Bold(true).Foreground(tone.Julep)
 	helpStyle  = lipgloss.NewStyle().Faint(true)
 )
 

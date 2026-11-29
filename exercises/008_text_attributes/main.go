@@ -24,14 +24,17 @@
 //	bold? true strikethrough? true
 package main
 
-import "charm.land/lipgloss/v2"
+import (
+	"charm.land/lipgloss/v2"
+	"charm.land/tone"
+)
 
 func main() {
-	bold := lipgloss.NewStyle().Foreground(lipgloss.Color("#FF5FD2")).Bold()
-	italic := lipgloss.NewStyle().Foreground(lipgloss.Color("#FFA0E0")).Italic(true)
-	underline := lipgloss.NewStyle().Foreground(lipgloss.Color("#C77DFF")).Underline(true)
-	strike := lipgloss.NewStyle().Foreground(lipgloss.Color("#7D56F4")).Strikethrough(false)
-	faint := lipgloss.NewStyle().Foreground(lipgloss.Color("#5A8DEE")).Faint(true)
+	bold := lipgloss.NewStyle().Foreground(tone.Cheeky).Bold()
+	italic := lipgloss.NewStyle().Foreground(tone.Blush).Italic(true)
+	underline := lipgloss.NewStyle().Foreground(tone.Mauve).Underline(true)
+	strike := lipgloss.NewStyle().Foreground(tone.Charple).Strikethrough(false)
+	faint := lipgloss.NewStyle().Foreground(tone.Anchovy).Faint(true)
 
 	lipgloss.Println(
 		bold.Render("bold"),

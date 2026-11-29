@@ -38,12 +38,13 @@ import (
 	"charm.land/bubbles/v2/spinner"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	"github.com/andrinoff/bubblings/play"
 )
 
 var (
-	textStyle = lipgloss.NewStyle().Foreground(lipgloss.Color("#B2B2B2"))
-	doneStyle = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("#FFD75F"))
+	textStyle = lipgloss.NewStyle().Foreground(tone.Smoke)
+	doneStyle = lipgloss.NewStyle().Bold(true).Foreground(tone.Mustard)
 )
 
 type model struct {

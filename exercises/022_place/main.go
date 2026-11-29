@@ -39,17 +39,20 @@
 //	                     made with Lip Gloss
 package main
 
-import "charm.land/lipgloss/v2"
+import (
+	"charm.land/lipgloss/v2"
+	"charm.land/tone"
+)
 
 func main() {
 	moon := lipgloss.NewStyle().
-		Foreground(lipgloss.Color("#FDFF8C")).
+		Foreground(tone.Zest).
 		Padding(0, 1).
 		Border(lipgloss.RoundedBorder()).
-		BorderForeground(lipgloss.Color("#FDFF8C")).
+		BorderForeground(tone.Zest).
 		Render("moon!")
 
-	stars := lipgloss.NewStyle().Foreground(lipgloss.Color("#7D56F4"))
+	stars := lipgloss.NewStyle().Foreground(tone.Charple)
 
 	// ??? These two positions put the moon in the corner, not the middle.
 	sky := lipgloss.Place(40, 9, lipgloss.Left, lipgloss.Top, moon,

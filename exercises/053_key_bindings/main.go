@@ -46,13 +46,14 @@ import (
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 	"github.com/andrinoff/bubblings/play"
 )
 
 var (
-	countStyle = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("#FF5FD2"))
-	keyStyle   = lipgloss.NewStyle().Foreground(lipgloss.Color("#909090"))
-	descStyle  = lipgloss.NewStyle().Foreground(lipgloss.Color("#5C5C5C"))
+	countStyle = lipgloss.NewStyle().Bold(true).Foreground(tone.Cheeky)
+	keyStyle   = lipgloss.NewStyle().Foreground(tone.Squid)
+	descStyle  = lipgloss.NewStyle().Foreground(tone.Oyster)
 )
 
 type keyMap struct {

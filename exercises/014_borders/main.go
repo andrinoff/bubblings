@@ -39,16 +39,19 @@
 //	┗━━━━━━━━━━━━┛
 package main
 
-import "charm.land/lipgloss/v2"
+import (
+	"charm.land/lipgloss/v2"
+	"charm.land/tone"
+)
 
 func main() {
 	box := lipgloss.NewStyle().
 		Width(14).
 		Align(lipgloss.Center)
 
-	rounded := box.Border(lipgloss.RoundedBorder).BorderForeground(lipgloss.Color("#FF5FD2"))
-	double := box.Border(lipgloss.DoubleBorder()).BorderForeground(lipgloss.Color("#C77DFF"))
-	thick := box.Border(lipgloss.ThickBorder).BorderForeground(lipgloss.Color("#7D56F4"))
+	rounded := box.Border(lipgloss.RoundedBorder).BorderForeground(tone.Cheeky)
+	double := box.Border(lipgloss.DoubleBorder()).BorderForeground(tone.Mauve)
+	thick := box.Border(lipgloss.ThickBorder).BorderForeground(tone.Charple)
 
 	lipgloss.Println(rounded.Render("rounded"))
 	lipgloss.Println(double.Render("double"))

@@ -42,15 +42,16 @@ package main
 import (
 	"charm.land/lipgloss/v2"
 	"charm.land/lipgloss/v2/table"
+	"charm.land/tone"
 )
 
 func main() {
-	pink := lipgloss.Color("#FF5FD2")
-	purple := lipgloss.Color("#7D56F4")
+	pink := tone.Cheeky
+	purple := tone.Charple
 
 	header := lipgloss.NewStyle().Foreground(pink).Bold(true).Padding(0, 1).Align(lipgloss.Center)
-	cell := lipgloss.NewStyle().Foreground(lipgloss.Color("#FFFDF5")).Padding(0, 1)
-	zebra := cell.Foreground(lipgloss.Color("#C9B6FF"))
+	cell := lipgloss.NewStyle().Foreground(tone.Butter).Padding(0, 1)
+	zebra := cell.Foreground(tone.Hazy)
 
 	t := table.New().
 		Border(lipgloss.RoundedBorder()).

@@ -28,21 +28,24 @@
 //	┃ share memory by communicating.
 package main
 
-import "charm.land/lipgloss/v2"
+import (
+	"charm.land/lipgloss/v2"
+	"charm.land/tone"
+)
 
 func main() {
 	heading := lipgloss.NewStyle().
 		Bold(true).
-		Foreground(lipgloss.Color("#FF5FD2")).
+		Foreground(tone.Cheeky).
 		Border(lipgloss.DoubleBorder(), true, false, false, false).
-		BorderForeground(lipgloss.Color("#7D56F4"))
+		BorderForeground(tone.Charple)
 
 	quote := lipgloss.NewStyle().
 		Italic(true).
-		Foreground(lipgloss.Color("#FFFDF5")).
+		Foreground(tone.Butter).
 		PaddingLeft(1).
 		Border(lipgloss.ThickBorder(), false, true, false, false).
-		BorderForeground(lipgloss.Color("#FF5FD2"))
+		BorderForeground(tone.Cheeky)
 
 	lipgloss.Println(heading.Render("Proverb of the day"))
 	lipgloss.Println(quote.Render("Don't communicate by sharing memory,\nshare memory by communicating."))

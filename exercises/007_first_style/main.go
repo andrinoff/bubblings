@@ -6,7 +6,10 @@
 //
 //	style := lipgloss.NewStyle().
 //	    Bold(true).
-//	    Foreground(lipgloss.Color("#FF5FD2"))
+//	    Foreground(tone.Cheeky)
+//
+// (tone.Cheeky is a pink from CharmTone, Charm's own color palette, in the
+// charm.land/tone package. You'll learn all about colors in 009.)
 //
 // A style doesn't print anything on its own. To use it, you hand some text
 // to its Render method, and it gives you back a NEW string with all the
@@ -25,12 +28,15 @@
 //	Hello, Lip Gloss!
 package main
 
-import "charm.land/lipgloss/v2"
+import (
+	"charm.land/lipgloss/v2"
+	"charm.land/tone"
+)
 
 func main() {
 	style := lipgloss.NewStyle().
 		Bold(true).
-		Foreground(lipgloss.Color("#FF5FD2"))
+		Foreground(tone.Cheeky)
 
 	// Render returns the styled version of the text you give it.
 	// What text are we giving it here?

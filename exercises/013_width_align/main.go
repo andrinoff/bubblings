@@ -37,12 +37,13 @@ import (
 	"strings"
 
 	"charm.land/lipgloss/v2"
+	"charm.land/tone"
 )
 
 func main() {
 	button := lipgloss.NewStyle().
-		Foreground(lipgloss.Color("#FFFDF5")).
-		Background(lipgloss.Color("#FF5F87")).
+		Foreground(tone.Butter).
+		Background(tone.Coral).
 		MarginBottom(1).
 		Align(lipgloss.Center) // ??? center inside what?
 
