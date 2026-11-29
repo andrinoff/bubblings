@@ -50,9 +50,9 @@ func main() {
 	alert = alert.BorderForeground(lipgloss.Color("#FF5F87"))
 	alert.Border(lipgloss.DoubleBorder())
 
-	// The footer has its own italic look, but it should get everything
+	// The footer has its own italic look. Use Inherit so it gets everything
 	// else (width, border, colors) from card. Notice it will NOT get the
-	// padding, since padding isn't inherited.
+	// padding, since Inherit skips padding and margins.
 	footer := lipgloss.NewStyle().Italic(true).Faint(true)
 
 	lipgloss.Println(card.Render("3 new bubbles arrived"))

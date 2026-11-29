@@ -45,7 +45,7 @@ var teaExercises = []Exercise{
 		Name:   "034_checklist",
 		Output: "Pack for the picnic:\n\n  [x] Teapot\n> [ ] Cups\n  [x] Biscuits\n  [ ] Blanket\n\n2 of 4 packed\n\n↑/↓: move • space: pack/unpack • q: quit",
 		Keys:   "space down space down space up space",
-		Hint:   "If m.selected[m.cursor] is already true, delete(m.selected, m.cursor). Otherwise set it to true.",
+		Hint:   "Setting an entry to false leaves it in the map, and len still counts it. If m.selected[m.cursor] is already true, delete(m.selected, m.cursor). Otherwise set it to true.",
 	},
 	{
 		Name:   "035_window_size",
